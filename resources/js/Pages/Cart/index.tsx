@@ -27,7 +27,7 @@ interface CartIndexProps extends PageProps {
 }
 
 export default function Index({ auth, cartItems, total }: CartIndexProps) {
-    const { delete: destroy, processing } = useForm();
+    const { delete: destroy, processing } = useForm({});
 
     const handleUpdateQuantity = (cartItem: CartItem, quantity: number): void => {
         if (quantity < 1) return;
