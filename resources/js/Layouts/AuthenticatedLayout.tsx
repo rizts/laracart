@@ -18,6 +18,8 @@ export default function Authenticated({
 }: PropsWithChildren<AuthenticatedLayoutProps>) {
     const [showingNavigationDropdown, setShowingNavigationDropdown] = useState<boolean>(false);
 
+    const isAdmin = user.is_admin;
+
     return (
         <div className="min-h-screen bg-gray-100">
             <nav className="bg-white border-b border-gray-100">
@@ -25,24 +27,36 @@ export default function Authenticated({
                     <div className="flex justify-between h-16">
                         <div className="flex">
                             <div className="shrink-0 flex items-center">
-                                <Link href="/">
+                                <Link href={isAdmin ? route('admin.orders.index') : route('products.index')}>
                                     <ApplicationLogo className="block h-9 w-auto fill-current text-gray-800" />
                                 </Link>
                             </div>
 
+                            {/* DESKTOP MENU */}
                             <div className="hidden space-x-8 sm:-my-px sm:ms-10 sm:flex">
-                                <NavLink href={route('products.index')} active={route().current('products.*')}>
-                                    Products
-                                </NavLink>
-                                <NavLink href={route('cart.index')} active={route().current('cart.*')}>
-                                    Cart
-                                </NavLink>
-                                <NavLink href={route('orders.index')} active={route().current('orders.*')}>
-                                    My Orders
-                                </NavLink>
+                                {!isAdmin && (
+                                    <>
+                                        <NavLink href={route('products.index')} active={route().current('products.*')}>
+                                            Products
+                                        </NavLink>
+                                        <NavLink href={route('cart.index')} active={route().current('cart.*')}>
+                                            Cart
+                                        </NavLink>
+                                        <NavLink href={route('orders.index')} active={route().current('orders.*')}>
+                                            My Orders
+                                        </NavLink>
+                                    </>
+                                )}
+
+                                {isAdmin && (
+                                    <NavLink href={route('admin.orders.index')} active={route().current('admin.orders.*')}>
+                                        Orders (Admin)
+                                    </NavLink>
+                                )}
                             </div>
                         </div>
 
+                        {/* USER DROPDOWN */}
                         <div className="hidden sm:flex sm:items-center sm:ms-6">
                             <div className="ms-3 relative">
                                 <Dropdown>
@@ -71,7 +85,10 @@ export default function Authenticated({
                                     </Dropdown.Trigger>
 
                                     <Dropdown.Content>
-                                        <Dropdown.Link href={route('profile.edit')}>Profile</Dropdown.Link>
+                                        {!isAdmin && (
+                                            <Dropdown.Link href={route('profile.edit')}>Profile</Dropdown.Link>
+                                        )}
+
                                         <Dropdown.Link href={route('logout')} method="post" as="button">
                                             Log Out
                                         </Dropdown.Link>
@@ -80,10 +97,11 @@ export default function Authenticated({
                             </div>
                         </div>
 
+                        {/* MOBILE HAMBURGER */}
                         <div className="-me-2 flex items-center sm:hidden">
                             <button
                                 onClick={() => setShowingNavigationDropdown((previousState) => !previousState)}
-                                className="inline-flex items-center justify-center p-2 rounded-md text-gray-400 hover:text-gray-500 hover:bg-gray-100 focus:outline-none focus:bg-gray-100 focus:text-gray-500 transition duration-150 ease-in-out"
+                                className="inline-flex items-center justify-center p-2 rounded-md text-gray-400 hover:text-gray-500 hover:bg-gray-100"
                             >
                                 <svg className="h-6 w-6" stroke="currentColor" fill="none" viewBox="0 0 24 24">
                                     <path
@@ -106,17 +124,28 @@ export default function Authenticated({
                     </div>
                 </div>
 
+                {/* MOBILE MENU */}
                 <div className={(showingNavigationDropdown ? 'block' : 'hidden') + ' sm:hidden'}>
                     <div className="pt-2 pb-3 space-y-1">
-                        <ResponsiveNavLink href={route('products.index')} active={route().current('products.*')}>
-                            Products
-                        </ResponsiveNavLink>
-                        <ResponsiveNavLink href={route('cart.index')} active={route().current('cart.*')}>
-                            Cart
-                        </ResponsiveNavLink>
-                        <ResponsiveNavLink href={route('orders.index')} active={route().current('orders.*')}>
-                            My Orders
-                        </ResponsiveNavLink>
+                        {!isAdmin && (
+                            <>
+                                <ResponsiveNavLink href={route('products.index')} active={route().current('products.*')}>
+                                    Products
+                                </ResponsiveNavLink>
+                                <ResponsiveNavLink href={route('cart.index')} active={route().current('cart.*')}>
+                                    Cart
+                                </ResponsiveNavLink>
+                                <ResponsiveNavLink href={route('orders.index')} active={route().current('orders.*')}>
+                                    My Orders
+                                </ResponsiveNavLink>
+                            </>
+                        )}
+
+                        {isAdmin && (
+                            <ResponsiveNavLink href={route('admin.orders.index')} active={route().current('admin.orders.*')}>
+                                Orders (Admin)
+                            </ResponsiveNavLink>
+                        )}
                     </div>
 
                     <div className="pt-4 pb-1 border-t border-gray-200">
@@ -126,7 +155,9 @@ export default function Authenticated({
                         </div>
 
                         <div className="mt-3 space-y-1">
-                            <ResponsiveNavLink href={route('profile.edit')}>Profile</ResponsiveNavLink>
+                            {!isAdmin && (
+                                <ResponsiveNavLink href={route('profile.edit')}>Profile</ResponsiveNavLink>
+                            )}
                             <ResponsiveNavLink method="post" href={route('logout')} as="button">
                                 Log Out
                             </ResponsiveNavLink>
