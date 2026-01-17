@@ -151,6 +151,83 @@ After seeding, you can login with:
 
 ## Testing
 
+### Laravel Backend Testing
+
+The application includes comprehensive unit and feature tests using PestPHP:
+
+```bash
+# Run all Laravel tests
+php artisan test
+
+# Run only unit tests
+php artisan test --testsuite=Unit
+
+# Run only feature tests
+php artisan test --testsuite=Feature
+
+# Run tests with coverage
+php artisan test --coverage
+```
+
+The test suite includes:
+- **Unit Tests**: Testing individual models (User, Product, Cart, Order, OrderItem) and their methods
+- **Feature Tests**: Testing controller endpoints and business logic flows
+- **Model Tests**: Validating model relationships, accessors, mutators, and scopes
+
+### React Frontend Testing
+
+The React components and pages are tested using Jest and React Testing Library:
+
+```bash
+# Run all React tests
+npm run test
+
+# Run React tests in watch mode
+npm run test:watch
+
+# Run React tests with coverage
+npm run test:coverage
+
+# Run specific test file
+npm run test -- resources/js/__tests__/ComponentName.test.tsx
+```
+
+The frontend test suite includes:
+- **Unit Tests**: Testing individual React components (Buttons, Inputs, Labels, etc.)
+- **Integration Tests**: Testing page components and their interactions
+- **Component Tests**: Validating component behavior, props, and user interactions
+
+### Test Structure
+
+#### Laravel Tests (`tests/`)
+- `Unit/`: Model and utility function tests
+- `Feature/`: Controller and endpoint tests
+
+#### React Tests (`resources/js/__tests__/`)
+- Component-specific tests (e.g., `PrimaryButton.test.tsx`)
+- Page integration tests (e.g., `DashboardPage.test.tsx`)
+
+### Test Coverage
+
+Both backend and frontend tests aim for high coverage of:
+- Business logic validation
+- Data integrity checks
+- User interface interactions
+- Error handling scenarios
+- Edge cases and boundary conditions
+
+### Continuous Integration
+
+To run all tests (both Laravel and React):
+
+```bash
+# Run Laravel tests
+php artisan test
+
+# Run React tests
+npm run test
+```
+
 ### Test Low Stock Notification
 
 ```bash
