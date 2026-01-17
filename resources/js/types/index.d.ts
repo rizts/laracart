@@ -46,10 +46,14 @@ export interface Order {
     id: number;
     user_id: number;
     total_amount: number;
-    status: 'pending' | 'completed' | 'cancelled';
+    status: 'pending' | 'completed' | "delivered" | 'cancelled';
     order_items: OrderItem[];
     created_at: string;
     updated_at: string;
+    user?: {
+        id: number;
+        name: string;
+    };
 }
 
 export type PageProps<

@@ -15,7 +15,7 @@ return new class extends Migration
             $table->id();
             $table->foreignId('user_id')->constrained()->onDelete('cascade');
             $table->decimal('total_amount', 10, 2);
-            $table->string('status')->default('pending'); // pending, completed, cancelled
+            $table->string('status')->default('pending'); // pending, completed, delivered, cancelled
             $table->timestamps();
         });
 
